@@ -13,15 +13,15 @@ export const CONFIG = Object.freeze({
     TEAM_PRICE_USD: 49,
   },
   GUMROAD: {
-    // Set productId once the Gumroad listing is published
-    productId: '',
+    // Live Gumroad Product ID for KerfCraft Studio Pro
+    productId: 'qJ5xGKk7sAXvpeaOMhsMbw==',
     productPermalink: 'kerfcraft-studio-pro',
-    checkoutUrl: 'https://gumroad.com/l/kerfcraft-studio-pro',
-    teamCheckoutUrl: 'https://gumroad.com/l/kerfcraft-studio-team',
+    checkoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro',
+    teamCheckoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro',
     verifyEndpoint: 'https://api.gumroad.com/v2/licenses/verify',
   },
-  // Flip to false for production web builds once Gumroad productId is wired
-  ALLOW_OFFLINE_DEMO_KEY: true,
+  // Production web build enforces real Gumroad license verification
+  ALLOW_OFFLINE_DEMO_KEY: false,
   OFFLINE_DEMO_KEY: 'KC-DEMO-PRO-2026',
   OFFLINE_BUNDLE_KEY: 'KC-PRO-OFFLINE-2026',
 });
