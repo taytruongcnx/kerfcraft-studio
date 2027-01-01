@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KerfCraft Studio — 2D Cut-List Optimizer, Kerf-Aware Laser/CNC SVG+DXF Exporter &amp; Shop Quote Simulator</title>
+  <meta name="description" content="Local-first 2D sheet-goods cut-list optimizer for woodworkers, cabinetmakers, laser cutters, and CNC shops. Kerf-aware guillotine nesting, LightBurn SVG &amp; AutoCAD DXF R12 export, 80mm thermal cut-tickets, and margin quote simulator. 100% offline." />
+  <meta name="theme-color" content="#0d1117" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KerfCraft Studio — Kerf-Aware 2D Cut-List Optimizer &amp; CNC/DXF Exporter" />
+  <meta property="og:description" content="Optimize plywood, acrylic, and sheet-goods cut lists with exact blade/laser/router kerf, export real-world SVG + AutoCAD DXF R12, and print 80mm shop cut tickets &amp; client quotes offline." />
+  <meta property="og:image" content="./og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KerfCraft Studio — 2D Cut-List Optimizer &amp; CNC/Laser Exporter" />
+  <meta name="twitter:description" content="Fast, 100% local-first sheet-goods nesting, kerf-aware SVG/DXF export, thermal shop cut-tickets, and margin pricing calculator." />
+  <meta name="twitter:image" content="./og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KerfCraft Studio",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "description": "Local-first 2D sheet-goods cut-list optimizer, kerf-aware Laser/CNC SVG and AutoCAD DXF R12 exporter, 80mm thermal shop cut-ticket generator, and workshop profit margin simulator.",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Optimizer" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Solo Shop Pro (One-Time)" },
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "Team Shop (One-Time)" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-brand">
+      <img src="./favicon.svg" alt="" class="brand-logo" width="30" height="30" />
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <span class="brand-name">KerfCraft Studio</span>
+          <span class="version-pill">v1.0</span>
+        </div>
+        <span class="brand-sub">Kerf-Aware 2D Nesting · CNC/Laser DXF · Shop Quotes</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <label class="preset-wrap" title="Load a workshop preset">
+        <span class="ctrl-label">Preset</span>
+        <select id="preset-select" class="select-ctrl" aria-label="Workshop Preset"></select>
+      </label>
+
+      <div class="unit-toggle" role="group" aria-label="Measurement unit">
+        <button type="button" class="unit-btn active" data-unit="mm">mm</button>
+        <button type="button" class="unit-btn" data-unit="in">in</button>
+      </div>
+
+      <button type="button" id="btn-theme" class="btn btn-ghost" title="Toggle Dark/Light Theme">☀ Light</button>
+      <button type="button" id="btn-pro-status" class="btn btn-pro">Unlock Pro · $19</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Workspace Sections">
+    <button type="button" class="nav-tab active" data-tab="optimizer" role="tab" aria-selected="true">
+      <span class="tab-num">1</span> Cut-List Optimizer
+    </button>
+    <button type="button" class="nav-tab" data-tab="pricing" role="tab" aria-selected="false">
+      <span class="tab-num">2</span> Pricing &amp; Thermal Ticket
+    </button>
+    <button type="button" class="nav-tab" data-tab="export" role="tab" aria-selected="false">
+      <span class="tab-num">3</span> CNC / DXF Export
+    </button>
+    <div class="tab-bar-hint">100% Offline · Zero Cloud Uploads · Keys: 1/2/3 tabs, [ / ] sheets</div>
+  </nav>
+
+  <main class="app-main">
+    <!-- TAB 1: CUT-LIST OPTIMIZER -->
+    <section id="tab-optimizer" class="tab-panel">
+      <div class="optimizer-grid">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-head">
+              <h2>Stock Sheet &amp; Blade Kerf</h2>
+              <span class="badge badge-sky">Guillotine BSSF</span>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Material Name</span>
+                <input type="text" id="input-material-name" placeholder="18mm Baltic Birch" />
+              </label>
+            </div>
+
+            <div class="field-grid-2">
+              <label class="field">
+                <span>Sheet Width (<em class="unit-suffix">mm</em>)</span>
+                <input type="number" id="input-sheet-width" step="any" min="1" />
+              </label>
+              <label class="field">
+                <span>Sheet Height (<em class="unit-suffix">mm</em>)</span>
+                <input type="number" id="input-sheet-height" step="any" min="1" />
+              </label>
+            </div>
+
+            <div class="field-grid-2">
+              <label class="field">
+                <span>Kerf Width (<em class="unit-suffix">mm</em>)</span>
+                <input type="number" id="input-kerf" step="any" min="0" />
+              </label>
+              <label class="field">
+                <span>Edge Trim (<em class="unit-suffix">mm</em>)</span>
+                <input type="number" id="input-trim" step="any" min="0" />
+              </label>
+            </div>
+
+            <div class="kerf-chips">
+              <span class="chip-label">Quick Kerf:</span>
+              <button type="button" id="kerf-chip-laser" class="kerf-chip" data-val="0.2">0.2mm Laser</button>
+              <button type="button" id="kerf-chip-saw" class="kerf-chip" data-val="3.2">3.2mm Saw</button>
+              <button type="button" id="kerf-chip-cnc" class="kerf-chip" data-val="6.35">6.35mm CNC</button>
+            </div>
+          </div>
+
+          <div class="card parts-card">
+            <div class="card-head">
+              <div>
+                <h2>Parts Cut-List</h2>
+                <span id="parts-count-badge" class="sub-badge">0 parts</span>
+              </div>
+              <div class="btn-row-tight">
+                <button type="button" id="btn-open-csv" class="btn btn-sm btn-ghost">Import CSV</button>
+                <button type="button" id="btn-export-csv-quick" class="btn btn-sm btn-ghost">CSV ↓</button>
+              </div>
+            </div>
+
+            <div class="parts-table-wrap">
+              <table class="parts-table">
+                <thead>
+                  <tr>
+                    <th>Part Label</th>
+                    <th>W</th>
+                    <th>H</th>
+                    <th>Qty</th>
+                    <th>Grain / Edges</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="parts-tbody"></tbody>
+              </table>
+            </div>
+
+            <form id="add-part-form" class="add-part-form">
+              <div class="add-form-title">+ Add Part</div>
+              <div class="add-grid">
+                <input type="text" id="new-part-label" placeholder="Part name (e.g. Side Panel)" />
+                <input type="number" id="new-part-width" step="any" min="0.01" placeholder="W" aria-label="New part width" />
+                <input type="number" id="new-part-height" step="any" min="0.01" placeholder="H" aria-label="New part height" />
+                <input type="number" id="new-part-qty" step="1" min="1" value="1" placeholder="Qty" aria-label="New part qty" />
+                <input type="text" id="new-part-edges" maxlength="4" placeholder="Edges (TB)" aria-label="New part edge banding" />
+              </div>
+              <div class="add-form-foot">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="new-part-rotate" checked />
+                  <span>Allow 90° Rotation (uncheck to Grain-Lock)</span>
+                </label>
+                <button type="submit" id="btn-add-part" class="btn btn-primary btn-sm">Add Part</button>
+              </div>
+            </form>
+          </div>
+        </aside>
+
+        <div class="workspace-col">
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-label">Sheets Used</div>
+              <div id="kpi-sheets" class="kpi-value">0</div>
+              <div id="kpi-parts-placed" class="kpi-sub">0 parts</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Material Yield</div>
+              <div id="kpi-util" class="kpi-value accent-emerald">0%</div>
+              <div class="progress-track"><div id="kpi-util-bar" class="progress-fill"></div></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Offcut / Waste</div>
+              <div id="kpi-waste" class="kpi-value accent-amber">0%</div>
+              <div class="kpi-sub">Includes kerf &amp; trim</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Linear Cut Path</div>
+              <div id="kpi-cutlen" class="kpi-value kpi-sm">0 m</div>
+              <div class="kpi-sub">Total part perimeter</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Edge Banding</div>
+              <div id="kpi-edgeband" class="kpi-value kpi-sm">0 m</div>
+              <div class="kpi-sub">T/B/L/R banded sides</div>
+            </div>
+          </div>
+
+          <div id="unplaced-warning" class="alert-danger" hidden></div>
+
+          <div class="card canvas-card">
+            <div class="canvas-toolbar">
+              <div class="sheet-nav">
+                <button type="button" id="btn-prev-sheet" class="btn btn-sm btn-ghost">← Prev</button>
+                <span id="sheet-counter" class="sheet-counter">Sheet 1 of 1</span>
+                <button type="button" id="btn-next-sheet" class="btn btn-sm btn-ghost">Next →</button>
+                <div id="sheet-pills" class="sheet-pills"></div>
+              </div>
+
+              <div class="canvas-tools">
+                <label class="chk-pill"><input type="checkbox" id="chk-labels" checked /> Labels</label>
+                <label class="chk-pill"><input type="checkbox" id="chk-grain" checked /> Grain</label>
+                <label class="chk-pill"><input type="checkbox" id="chk-kerf" checked /> Kerf Cuts</label>
+                <label class="chk-pill"><input type="checkbox" id="chk-dims" checked /> Dims</label>
+                <div class="zoom-group">
+                  <button type="button" id="btn-zoom-out" class="btn btn-sm btn-ghost" title="Zoom out">−</button>
+                  <span id="zoom-level" class="zoom-readout">100%</span>
+                  <button type="button" id="btn-zoom-in" class="btn btn-sm btn-ghost" title="Zoom in">+</button>
+                  <button type="button" id="btn-zoom-reset" class="btn btn-sm btn-ghost">Fit</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="sheet-meta-line" class="sheet-meta-line"></div>
+            <div id="sheet-canvas-host" class="sheet-canvas-host"></div>
+
+            <div class="canvas-footer">
+              <div class="legend">
+                <span class="leg-item"><span class="leg-swatch leg-trim"></span> Trim Margin</span>
+                <span class="leg-item"><span class="leg-swatch leg-kerf"></span> Guillotine Kerf</span>
+                <span class="leg-item"><span class="leg-swatch leg-band"></span> Edge Banding</span>
+                <span class="leg-item">→ Grain-Locked · ↻ Rotated 90°</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btn-quick-svg" class="btn btn-sm btn-ghost">Download Sheet SVG (Free)</button>
+                <button type="button" id="btn-quick-pro-export" class="btn btn-sm btn-primary">CNC DXF &amp; Job ZIP →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRICING & THERMAL TICKET -->
+    <section id="tab-pricing" class="tab-panel" hidden>
+      <div class="pricing-grid">
+        <div class="card pricing-form-card">
+          <div class="card-head">
+            <h2>Shop Cost &amp; Margin Simulator</h2>
+            <span id="auto-runtime-badge" class="badge badge-amber">Auto runtime: 0 min</span>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Shop Name</span>
+              <input type="text" id="price-shop-name" />
+            </label>
+            <label class="field">
+              <span>Quote Number</span>
+              <input type="text" id="price-quote-num" />
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Project Title</span>
+              <input type="text" id="price-project-name" />
+            </label>
+            <label class="field">
+              <span>Lead Time</span>
+              <input type="text" id="price-lead-time" />
+            </label>
+          </div>
+
+          <div class="field-grid-3">
+            <label class="field">
+              <span>Currency</span>
+              <select id="price-currency" class="select-ctrl">
+                <option value="$">$ USD</option>
+                <option value="€">€ EUR</option>
+                <option value="£">£ GBP</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Cost / Sheet</span>
+              <input type="number" id="price-sheet-cost" step="any" min="0" />
+            </label>
+            <label class="field">
+              <span>Hardware / Extras</span>
+              <input type="number" id="price-extras" step="any" min="0" />
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Machine / Laser Rate (/hr)</span>
+              <input type="number" id="price-machine-rate" step="any" min="0" />
+            </label>
+            <label class="field">
+              <span>Cut Feed Speed (mm/min)</span>
+              <input type="number" id="price-cut-speed" step="any" min="1" />
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Shop Labor (hours)</span>
+              <input type="number" id="price-labor-hrs" step="0.25" min="0" />
+            </label>
+            <label class="field">
+              <span>Labor Rate (/hr)</span>
+              <input type="number" id="price-labor-rate" step="any" min="0" />
+            </label>
+          </div>
+
+          <div class="field-grid-2">
+            <label class="field">
+              <span>Shop Overhead (%)</span>
+              <input type="number" id="price-overhead" step="0.5" min="0" max="200" />
+            </label>
+            <label class="field">
+              <span>Target Gross Margin (%)</span>
+              <input type="number" id="price-margin" step="1" min="0" max="90" />
+            </label>
+          </div>
+
+          <div class="cost-breakdown-box">
+            <div class="quote-hero-row">
+              <div>
+                <div class="kpi-label">Recommended Client Quote</div>
+                <div id="quote-hero-price" class="quote-hero-price">$0.00</div>
+                <div id="quote-hero-margin" class="kpi-sub">0% margin</div>
+              </div>
+              <div class="quote-mini-kpis">
+                <div><span>Total COGS</span><strong id="quote-kpi-cogs">$0.00</strong></div>
+                <div><span>Net Profit</span><strong id="quote-kpi-profit" class="accent-emerald">$0.00</strong></div>
+                <div><span>Profit / Sheet</span><strong id="quote-kpi-persheet" class="accent-amber">$0.00</strong></div>
+              </div>
+            </div>
+
+            <div class="stacked-bar" aria-label="Cost and profit composition">
+              <div id="bar-seg-mat" class="seg-mat" title="Materials"></div>
+              <div id="bar-seg-mach" class="seg-mach" title="Machine + Labor"></div>
+              <div id="bar-seg-ovh" class="seg-ovh" title="Extras + Overhead"></div>
+              <div id="bar-seg-prof" class="seg-prof" title="Net Profit"></div>
+            </div>
+
+            <table class="breakdown-table">
+              <tbody>
+                <tr><td>Sheet Materials</td><td id="bd-material" class="num">$0.00</td></tr>
+                <tr><td>Machine / Laser Runtime</td><td id="bd-machine" class="num">$0.00</td></tr>
+                <tr><td>Manual Labor &amp; Finishing</td><td id="bd-labor" class="num">$0.00</td></tr>
+                <tr><td>Hardware &amp; Consumables</td><td id="bd-extras" class="num">$0.00</td></tr>
+                <tr><td>Shop Overhead</td><td id="bd-overhead" class="num">$0.00</td></tr>
+                <tr class="row-subtotal"><td>Total COGS</td><td id="bd-cogs" class="num">$0.00</td></tr>
+                <tr class="row-profit"><td>Net Profit</td><td id="bd-profit" class="num">$0.00</td></tr>
+                <tr class="row-total"><td>Client Quote Total</td><td id="bd-total" class="num">$0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card doc-preview-card">
+          <div class="card-head">
+            <div class="doc-tabs">
+              <button type="button" class="doc-tab-btn active" data-doc="ticket">🧾 80mm Thermal Cut-Ticket</button>
+              <button type="button" class="doc-tab-btn" data-doc="quote">📄 Client Quote (A4)</button>
+            </div>
+            <div class="btn-row-tight">
+              <button type="button" id="btn-print-doc" class="btn btn-sm btn-ghost">Print <span class="pro-lock-badge">PRO · $19</span></button>
+              <button type="button" id="btn-download-doc" class="btn btn-sm btn-primary">Download HTML <span class="pro-lock-badge">PRO · $19</span></button>
+            </div>
+          </div>
+          <div id="doc-preview-host" class="doc-preview-host preview-thermal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CNC / DXF EXPORT -->
+    <section id="tab-export" class="tab-panel" hidden>
+      <div class="export-layout">
+        <div class="card">
+          <div class="card-head">
+            <h2>Export Readiness &amp; CAD Layer Map</h2>
+            <span class="badge badge-emerald">True Physical Scale</span>
+          </div>
+          <div class="export-stats">
+            <div><span>Sheets Ready</span><strong id="export-summary-sheets">0</strong></div>
+            <div><span>Placed Parts</span><strong id="export-summary-parts">0</strong></div>
+            <div><span>Kerf Allowance</span><strong id="export-summary-kerf">0 mm</strong></div>
+            <div><span>Output Units</span><strong id="export-summary-unit">Metric (mm)</strong></div>
+          </div>
+          <div class="layer-map">
+            <div class="layer-pill"><span class="dot dot-red"></span> <code>CUT_LINES</code> / <code>CUT</code> — Red #ff0000 (0.1mm hairline)</div>
+            <div class="layer-pill"><span class="dot dot-blue"></span> <code>ENGRAVE_LABELS</code> / <code>LABELS</code> — Blue #0000ff</div>
+            <div class="layer-pill"><span class="dot dot-gray"></span> <code>STOCK_BOUNDARY</code> / <code>STOCK</code> — Gray #888888 (CAD Y-Up in DXF)</div>
+          </div>
+        </div>
+
+        <div class="export-cards-grid">
+          <div class="card export-card">
+            <div class="export-card-top">
+              <h3>Single Sheet SVG</h3>
+              <span class="badge badge-emerald">FREE</span>
+            </div>
+            <p>Real-world physical-scale SVG for the currently viewed sheet, structured with LightBurn &amp; Illustrator layer groups.</p>
+            <button type="button" id="btn-exp-free-svg" class="btn btn-ghost">Download Current Sheet SVG</button>
+          </div>
+
+          <div class="card export-card">
+            <div class="export-card-top">
+              <h3>Cut-List CSV</h3>
+              <span class="badge badge-emerald">FREE</span>
+            </div>
+            <p>Standard CSV schedule (`label,width,height,qty,rotate,edges,note`) compatible with Excel, Google Sheets, and ERP tools.</p>
+            <button type="button" id="btn-exp-free-csv" class="btn btn-ghost">Download cut-list.csv</button>
+          </div>
+
+          <div class="card export-card export-card-pro">
+            <div class="export-card-top">
+              <h3>AutoCAD DXF R12</h3>
+              <span class="pro-lock-badge">PRO · $19</span>
+            </div>
+            <p>Universal ASCII DXF R12 with CAD Y-up bottom-left coordinates and dedicated <code>STOCK</code>, <code>CUT</code>, and <code>LABELS</code> layers for VCarve, Fusion 360 &amp; LightBurn.</p>
+            <button type="button" id="btn-exp-dxf" class="btn btn-primary">Download Sheet DXF</button>
+          </div>
+
+          <div class="card export-card export-card-pro">
+            <div class="export-card-top">
+              <h3>Complete Job Pack (.ZIP)</h3>
+              <span class="pro-lock-badge">PRO · $19</span>
+            </div>
+            <p>Pure-JS offline ZIP bundling ALL sheets' <code>.svg</code> + <code>.dxf</code>, <code>cut-list.csv</code>, 80mm thermal ticket, A4 client quote, and <code>README.txt</code>.</p>
+            <button type="button" id="btn-exp-job-zip" class="btn btn-primary">Download Complete Job ZIP</button>
+          </div>
+
+          <div class="card export-card export-card-pro">
+            <div class="export-card-top">
+              <h3>All Sheets Laser SVG Pack</h3>
+              <span class="pro-lock-badge">PRO · $19</span>
+            </div>
+            <p>Batch-export every sheet in the multi-sheet layout as individual real-scale LightBurn-ready SVG files.</p>
+            <button type="button" id="btn-exp-all-svg" class="btn btn-ghost">Export All Sheet SVGs</button>
+          </div>
+
+          <div class="card export-card export-card-pro">
+            <div class="export-card-top">
+              <h3>Shop Ticket &amp; Client Quote</h3>
+              <span class="pro-lock-badge">PRO · $19</span>
+            </div>
+            <p>Standalone printable HTML documents with zero external dependencies for thermal receipt printers and client email attachments.</p>
+            <div class="btn-row">
+              <button type="button" id="btn-exp-ticket" class="btn btn-sm btn-ghost">80mm Ticket HTML</button>
+              <button type="button" id="btn-exp-quote" class="btn btn-sm btn-ghost">Client Quote HTML</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card code-inspector-card">
+          <div class="card-head">
+            <h2>Live CAD Output Inspector</h2>
+            <div class="doc-tabs">
+              <button type="button" class="code-tab-btn active" data-kind="svg">SVG Preview</button>
+              <button type="button" class="code-tab-btn" data-kind="dxf">DXF R12 Preview</button>
+            </div>
+          </div>
+          <pre id="export-code-preview" class="code-preview"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Tooltip for SVG Canvas -->
+  <div id="canvas-tooltip" class="canvas-tooltip" hidden></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pro License Modal -->
+  <div id="license-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+      <div class="modal-head">
+        <h2 id="license-modal-title">KerfCraft Studio Pro</h2>
+        <button type="button" id="btn-close-license" class="icon-btn" aria-label="Close modal">×</button>
+      </div>
+
+      <p id="modal-feature-note" class="modal-feature-note" hidden></p>
+
+      <div id="license-active-panel" hidden>
+        <div class="pro-active-box">
+          <div class="pro-active-title">★ Pro License Active</div>
+          <div class="pro-meta">Plan: <strong id="active-plan-label">Solo Shop Pro</strong></div>
+          <div class="pro-meta">Key: <code id="active-key-label"></code></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-deactivate-license" class="btn btn-ghost">Deactivate License</button>
+        </div>
+      </div>
+
+      <div id="license-form-panel">
+        <div class="pricing-tiers">
+          <div class="tier-box tier-featured">
+            <div class="tier-name">Solo Shop Pro</div>
+            <div class="tier-price">$19 <span>one-time</span></div>
+            <ul>
+              <li>Multi-sheet LightBurn SVG &amp; AutoCAD DXF R12</li>
+              <li>1-Click Complete Job Pack (.ZIP)</li>
+              <li>80mm Thermal Cut-Ticket &amp; A4 Client Quotes</li>
+              <li>Offline desktop bundle — zero subscriptions</li>
+            </ul>
+            <a href="https://gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Buy Solo Pro ($19)</a>
+          </div>
+          <div class="tier-box">
+            <div class="tier-name">Team Shop</div>
+            <div class="tier-price">$49 <span>one-time</span></div>
+            <ul>
+              <li>Everything in Solo Shop Pro</li>
+              <li>Up to 10 workshop &amp; CNC stations</li>
+              <li>Commercial white-label client quotes</li>
+              <li>Priority offline updates</li>
+            </ul>
+            <a href="https://gumroad.com/l/kerfcraft-studio-team" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block">Buy Team Shop ($49)</a>
+          </div>
+        </div>
+
+        <div class="license-entry">
+          <label class="field">
+            <span>Already have a Gumroad or Offline License Key?</span>
+            <div class="key-input-row">
+              <input type="text" id="license-key-input" placeholder="Paste license key (e.g. KC-DEMO-PRO-2026)" />
+              <button type="button" id="btn-activate-license" class="btn btn-primary">Activate</button>
+            </div>
+          </label>
+          <div id="demo-key-hint" class="demo-hint"></div>
+          <div id="license-error-msg" class="error-inline" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV Import Modal -->
+  <div id="csv-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+      <div class="modal-head">
+        <h2 id="csv-modal-title">Import Cut-List CSV</h2>
+        <button type="button" id="btn-close-csv" class="icon-btn" aria-label="Close CSV modal">×</button>
+      </div>
+      <p class="modal-sub">Format: <code>label,width,height,qty,rotate,edges,note</code> (rotate: true/false, edges: T/B/L/R)</p>
+      <div class="csv-upload-row">
+        <input type="file" id="csv-file-input" accept=".csv,text/csv,text/plain" />
+      </div>
+      <textarea id="csv-textarea" class="csv-textarea" rows="10" spellcheck="false"></textarea>
+      <div id="csv-errors" class="error-inline" hidden></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-apply-csv" class="btn btn-primary">Import &amp; Re-Nest Parts</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
