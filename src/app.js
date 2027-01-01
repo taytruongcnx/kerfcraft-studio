@@ -934,11 +934,58 @@ function downloadCurrentSheetSvg() {
   showToast(`Downloaded ${fname}`, 'success');
 }
 
+const VALID_TABS = new Set(['optimizer', 'pricing', 'export']);
+const VALID_UNITS = new Set(['mm', 'in']);
+
+function applyUrlParams() {
+  let params;
+  try {
+    params = new URLSearchParams(window.location.search);
+  } catch {
+    return;
+  }
+
+  const presetParam = params.get('preset');
+  if (presetParam && PRESETS.some((p) => p.id === presetParam)) {
+    const preset = getPresetById(presetParam);
+    state = {
+      presetId: preset.id,
+      unit: preset.unit,
+      sheet: preset.sheet,
+      parts: preset.parts,
+      pricing: preset.pricing,
+    };
+    uiState.activeSheetIndex = 0;
+    uiState.zoom = 1;
+  }
+
+  const unitParam = params.get('unit');
+  if (unitParam && VALID_UNITS.has(unitParam) && unitParam !== state.unit) {
+    const oldUnit = state.unit;
+    state.sheet.sheetWidth = convertValue(state.sheet.sheetWidth, oldUnit, unitParam);
+    state.sheet.sheetHeight = convertValue(state.sheet.sheetHeight, oldUnit, unitParam);
+    state.sheet.kerf = convertValue(state.sheet.kerf, oldUnit, unitParam);
+    state.sheet.trimMargin = convertValue(state.sheet.trimMargin, oldUnit, unitParam);
+    state.parts = state.parts.map((p) => ({
+      ...p,
+      width: convertValue(p.width, oldUnit, unitParam),
+      height: convertValue(p.height, oldUnit, unitParam),
+    }));
+    state.unit = unitParam;
+  }
+
+  const tabParam = params.get('tab');
+  if (tabParam && VALID_TABS.has(tabParam)) {
+    uiState.activeTab = tabParam;
+  }
+}
+
 // Expose deterministic inspection & test API
 window.__KERFCRAFT__ = {
   CONFIG,
   PRESETS,
   getState: () => JSON.parse(JSON.stringify(state)),
+  getUiState: () => ({ ...uiState }),
   getPackResult: () => packResult,
   getQuoteResult: () => quoteResult,
   loadPreset,
@@ -959,5 +1006,9 @@ window.__KERFCRAFT__ = {
 
 // Boot
 initTheme();
+applyUrlParams();
 wireEvents();
 recomputeAndRender();
+if (uiState.activeTab !== 'optimizer') {
+  switchTab(uiState.activeTab);
+}

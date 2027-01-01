@@ -6,6 +6,7 @@
   <title>KerfCraft Studio — 2D Cut-List Optimizer, Kerf-Aware Laser/CNC SVG+DXF Exporter &amp; Shop Quote Simulator</title>
   <meta name="description" content="Local-first 2D sheet-goods cut-list optimizer for woodworkers, cabinetmakers, laser cutters, and CNC shops. Kerf-aware guillotine nesting, LightBurn SVG &amp; AutoCAD DXF R12 export, 80mm thermal cut-tickets, and margin quote simulator. 100% offline." />
   <meta name="theme-color" content="#0d1117" />
+  <link rel="canonical" href="https://taytruongcnx.github.io/kerfcraft-studio/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="KerfCraft Studio — Kerf-Aware 2D Cut-List Optimizer &amp; CNC/DXF Exporter" />
   <meta property="og:description" content="Optimize plywood, acrylic, and sheet-goods cut lists with exact blade/laser/router kerf, export real-world SVG + AutoCAD DXF R12, and print 80mm shop cut tickets &amp; client quotes offline." />
@@ -474,6 +475,20 @@
     </section>
   </main>
 
+  <footer style="max-width:1640px;margin:0 auto;padding:14px 20px 26px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--text-muted);">
+    <div>
+      <strong style="color:var(--text-secondary);">KerfCraft Studio Guides:</strong>
+      <a href="./plywood-cut-list-optimizer.html" style="color:var(--text-secondary);margin-left:10px;text-decoration:none;">Plywood Cut-List</a> ·
+      <a href="./laser-cutter-svg-nesting.html" style="color:var(--text-secondary);text-decoration:none;">Laser SVG Nesting</a> ·
+      <a href="./cnc-sheet-nesting-dxf-export.html" style="color:var(--text-secondary);text-decoration:none;">CNC DXF R12</a> ·
+      <a href="./woodworking-job-quote-calculator.html" style="color:var(--text-secondary);text-decoration:none;">Shop Quote &amp; 80mm Ticket</a> ·
+      <a href="./cabinet-drawer-box-cut-list.html" style="color:var(--text-secondary);text-decoration:none;">Imperial Drawer Boxes</a>
+    </div>
+    <div>
+      <a href="https://taytruongcnx.github.io/specforge-studio/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-sky);text-decoration:none;font-family:var(--font-mono);">Sister Tool: SpecForge Studio →</a>
+    </div>
+  </footer>
+
   <!-- Floating Tooltip for SVG Canvas -->
   <div id="canvas-tooltip" class="canvas-tooltip" hidden></div>
 
@@ -512,7 +527,7 @@
               <li>80mm Thermal Cut-Ticket &amp; A4 Client Quotes</li>
               <li>Offline desktop bundle — zero subscriptions</li>
             </ul>
-            <a href="https://gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Buy Solo Pro ($19)</a>
+            <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Buy Solo Pro ($19)</a>
           </div>
           <div class="tier-box">
             <div class="tier-name">Team Shop</div>
@@ -523,7 +538,7 @@
               <li>Commercial white-label client quotes</li>
               <li>Priority offline updates</li>
             </ul>
-            <a href="https://gumroad.com/l/kerfcraft-studio-team" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block">Buy Team Shop ($49)</a>
+            <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-block">Get KerfCraft Pro ($19)</a>
           </div>
         </div>
 
@@ -531,7 +546,7 @@
           <label class="field">
             <span>Already have a Gumroad or Offline License Key?</span>
             <div class="key-input-row">
-              <input type="text" id="license-key-input" placeholder="Paste license key (e.g. KC-DEMO-PRO-2026)" />
+              <input type="text" id="license-key-input" placeholder="Paste your Gumroad license key (XXXX-XXXX-XXXX-XXXX)" />
               <button type="button" id="btn-activate-license" class="btn btn-primary">Activate</button>
             </div>
           </label>

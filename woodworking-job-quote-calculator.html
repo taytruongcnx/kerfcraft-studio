@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woodworking &amp; Laser Shop Job Quote, Margin &amp; 80mm Cut-Ticket Calculator — KerfCraft Studio</title>
+  <meta name="description" content="Calculate accurate woodworking, cabinet, laser, and CNC job quotes from real nested sheet counts and linear cut length. Compute COGS, shop overhead, gross margin vs. markup, and print 80mm thermal shop cut-tickets and A4 client quotes offline." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="canonical" href="https://taytruongcnx.github.io/kerfcraft-studio/woodworking-job-quote-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KerfCraft Studio" />
+  <meta property="og:url" content="https://taytruongcnx.github.io/kerfcraft-studio/woodworking-job-quote-calculator.html" />
+  <meta property="og:title" content="Woodworking &amp; Laser Shop Job Quote, Margin &amp; 80mm Cut-Ticket Calculator — KerfCraft Studio" />
+  <meta property="og:description" content="Turn your 2D cut list into exact COGS, target gross margin quotes, printable A4 client proposals, and 80mm thermal shop-floor cut tickets offline." />
+  <meta property="og:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Woodworking &amp; Laser Shop Job Quote, Margin &amp; 80mm Cut-Ticket Calculator — KerfCraft Studio" />
+  <meta name="twitter:description" content="Stop underpricing custom millwork and laser jobs. Auto-compute machine runtime, COGS, net profit, and 80mm shop cut-tickets." />
+  <meta name="twitter:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <style>
+    .seo-wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 56px; }
+    .seo-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+    .seo-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-emerald); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 99px; margin-bottom: 14px; }
+    .seo-h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.025em; }
+    .seo-lead { margin: 0 0 20px; font-size: 15.5px; color: var(--text-secondary); line-height: 1.6; }
+    .seo-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn-lg { padding: 11px 18px; font-size: 14px; }
+    .seo-trust { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .seo-diagram-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-card); }
+    .seo-diagram-cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .seo-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .seo-section { margin-bottom: 30px; }
+    .seo-section h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -0.015em; }
+    .seo-section p.sec-sub { margin: 0 0 16px; color: var(--text-secondary); font-size: 14.5px; }
+    .seo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .seo-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-primary); }
+    .seo-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .spec-table th, .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    .spec-table th { color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elevated); }
+    .spec-table td.mono { font-family: var(--font-mono); }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent-amber); }
+    .faq-item p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .seo-banner { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(16,185,129,0.10)); border: 1px solid rgba(245,158,11,0.35); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .seo-banner h2 { margin: 0 0 4px; font-size: 20px; }
+    .seo-banner p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    .seo-footer { border-top: 1px solid var(--border-subtle); padding-top: 22px; display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 20px; font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent-amber); text-decoration: underline; }
+    .sister-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-sky); text-decoration: none; }
+    .sister-pill:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .seo-hero, .seo-grid-3, .seo-footer { grid-template-columns: 1fr; }
+      .seo-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KerfCraft Studio — Woodworking & Laser Shop Job Quote Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://taytruongcnx.github.io/kerfcraft-studio/woodworking-job-quote-calculator.html",
+    "image": "https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png",
+    "description": "Offline woodworking, cabinetry, CNC, and laser shop job quote calculator tied directly to 2D sheet nesting. Computes material sheets, linear-cut machine runtime, labor, overhead, gross margin vs markup, printable A4 quotes, and 80mm thermal shop cut-tickets.",
+    "featureList": [
+      "Automatic sheet count & linear cut-length machine runtime estimation",
+      "True gross margin formula: Quote = Total COGS / (1 - Margin%)",
+      "Multi-currency support (USD $, EUR €, GBP £)",
+      "Live 80mm thermal receipt cut-ticket preview for shop floor printers",
+      "White-label A4 client proposal HTML export"
+    ],
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Interactive Margin Simulator" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Solo Shop Pro (One-Time)" },
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "Team Shop (One-Time)" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does KerfCraft calculate true gross margin or simple markup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "KerfCraft computes true gross margin using Quote = Total COGS / (1 - Target Margin) and also displays the equivalent markup percentage, net profit, and profit per sheet so shops never accidentally lose 10–15% by confusing markup with margin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is CNC or laser machine runtime estimated automatically?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "KerfCraft measures the exact linear cut perimeter of every nested part across all sheets and divides by your feed speed (mm/min) to calculate machine minutes and multiply by your hourly machine rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is an 80mm thermal cut-ticket and why do workshops use it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "An 80mm thermal cut-ticket formats your job number, stock specs, kerf setting, edge-banding totals, and part checklist for standard 80mm POS receipt printers (Epson TM-T88, Star TSP143) so saw and CNC operators can tape a crisp job slip straight onto the stack of plywood."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my shop rates, material costs, and client quotes uploaded to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. KerfCraft Studio runs 100% locally in your browser with zero external requests or cloud storage, keeping your wholesale plywood costs and shop margins completely private."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <a href="./index.html" class="header-brand" style="text-decoration:none;color:inherit;">
+      <img src="./favicon.svg" alt="KerfCraft Studio" class="brand-logo" width="30" height="30" />
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <span class="brand-name">KerfCraft Studio</span>
+          <span class="version-pill">v1.0</span>
+        </div>
+        <span class="brand-sub">Woodworking &amp; Laser Job Quote · Margin &amp; 80mm Thermal Ticket</span>
+      </div>
+    </a>
+    <div class="header-controls">
+      <a href="./index.html?preset=baltic-birch-bookshelf&amp;tab=pricing" class="btn btn-primary btn-sm">Open Pricing Simulator →</a>
+      <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Pro · $19</a>
+    </div>
+  </header>
+
+  <main class="seo-wrap">
+    <section class="seo-hero">
+      <div>
+        <div class="seo-eyebrow">● LIVE COGS &amp; MARGIN ENGINE · 80MM THERMAL CUT-TICKET</div>
+        <h1 class="seo-h1">Woodworking &amp; Laser Shop Job Quote, Margin &amp; 80mm Cut-Ticket Calculator</h1>
+        <p class="seo-lead">
+          Price custom cabinets, millwork, CNC jobs, and laser batches directly from real nested sheet counts and linear cut paths. KerfCraft calculates COGS, machine runtime, shop overhead, and true gross margin in real time — then generates a printable A4 client proposal and an 80mm thermal shop-floor cut ticket.
+        </p>
+        <div class="seo-cta-row">
+          <a href="./index.html?preset=baltic-birch-bookshelf&amp;tab=pricing" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+          <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Unlock KerfCraft Pro ($19 One-Time)</a>
+        </div>
+        <div class="seo-trust">Supports $ USD, € EUR, £ GBP · Zero cloud uploads — your wholesale costs stay private</div>
+      </div>
+
+      <div class="seo-diagram-card">
+        <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="Workshop quote breakdown and 80mm thermal cut ticket preview">
+          <!-- Left: Quote Margin Stack -->
+          <rect x="10" y="12" width="214" height="226" rx="8" fill="#11161f" stroke="#28313e" stroke-width="1.2" />
+          <text x="24" y="34" fill="#9fb0c4" font-size="9.5" font-family="monospace">RECOMMENDED CLIENT QUOTE</text>
+          <text x="24" y="64" fill="#f0f6fc" font-size="26" font-family="monospace" font-weight="800">$1,000.00</text>
+          <text x="24" y="81" fill="#10b981" font-size="10" font-family="monospace">45.0% Gross Margin · $450 Net</text>
+          <!-- Stacked composition bar -->
+          <rect x="24" y="96" width="56" height="12" rx="2" fill="#38bdf8" />
+          <rect x="82" y="96" width="38" height="12" rx="2" fill="#f59e0b" />
+          <rect x="122" y="96" width="22" height="12" rx="2" fill="#a78bfa" />
+          <rect x="146" y="96" width="64" height="12" rx="2" fill="#10b981" />
+
+          <text x="24" y="132" fill="#cbd5e1" font-size="10" font-family="monospace">Sheet Materials (3×)</text>
+          <text x="210" y="132" text-anchor="end" fill="#f0f6fc" font-size="10" font-family="monospace">$300.00</text>
+          <text x="24" y="152" fill="#cbd5e1" font-size="10" font-family="monospace">Machine + Labor</text>
+          <text x="210" y="152" text-anchor="end" fill="#f0f6fc" font-size="10" font-family="monospace">$130.00</text>
+          <text x="24" y="172" fill="#cbd5e1" font-size="10" font-family="monospace">Hardware + 10% Ovh</text>
+          <text x="210" y="172" text-anchor="end" fill="#f0f6fc" font-size="10" font-family="monospace">$120.00</text>
+          <line x1="24" y1="184" x2="210" y2="184" stroke="#3a4657" />
+          <text x="24" y="202" fill="#f59e0b" font-size="10.5" font-family="monospace" font-weight="700">Total COGS</text>
+          <text x="210" y="202" text-anchor="end" fill="#f59e0b" font-size="10.5" font-family="monospace" font-weight="700">$550.00</text>
+          <text x="24" y="222" fill="#10b981" font-size="10.5" font-family="monospace" font-weight="700">Net Profit</text>
+          <text x="210" y="222" text-anchor="end" fill="#10b981" font-size="10.5" font-family="monospace" font-weight="700">$450.00</text>
+
+          <!-- Right: 80mm Thermal Cut Ticket -->
+          <rect x="238" y="12" width="172" height="226" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <text x="324" y="34" text-anchor="middle" fill="#0f172a" font-size="10" font-family="monospace" font-weight="800">OAK &amp; KERF MILLWORK</text>
+          <text x="324" y="48" text-anchor="middle" fill="#475569" font-size="8.5" font-family="monospace">80MM SHOP CUT-TICKET</text>
+          <line x1="250" y1="58" x2="398" y2="58" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <text x="250" y="74" fill="#0f172a" font-size="8.5" font-family="monospace">JOB: #KC-2026-104</text>
+          <text x="250" y="88" fill="#0f172a" font-size="8.5" font-family="monospace">STOCK: 18mm Birch</text>
+          <text x="250" y="102" fill="#0f172a" font-size="8.5" font-family="monospace">KERF: 3.2mm · TRIM: 10</text>
+          <line x1="250" y1="112" x2="398" y2="112" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <text x="250" y="128" fill="#0f172a" font-size="8.5" font-family="monospace">[ ] 2× Side 320×1800 →</text>
+          <text x="250" y="143" fill="#0f172a" font-size="8.5" font-family="monospace">[ ] 4× Shelf 764×300 B</text>
+          <text x="250" y="158" fill="#0f172a" font-size="8.5" font-family="monospace">[ ] 2× Crown 800×320 B</text>
+          <text x="250" y="173" fill="#0f172a" font-size="8.5" font-family="monospace">[ ] 2× Divider 295×340</text>
+          <line x1="250" y1="186" x2="398" y2="186" stroke="#94a3b8" stroke-dasharray="3 2" />
+          <text x="324" y="205" text-anchor="middle" fill="#0f172a" font-size="8.5" font-family="monospace" font-weight="700">READY FOR SAW STATION</text>
+          <text x="324" y="222" text-anchor="middle" fill="#64748b" font-size="8" font-family="monospace">NO COST DATA ON TICKET</text>
+        </svg>
+        <div class="seo-diagram-cap">
+          <span>COGS + Margin Live Formula</span>
+          <span style="color:var(--accent-emerald);">80mm Receipt + A4 Client Quote</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Pricing Formula</div>
+        <div class="kpi-value accent-emerald">True GM%</div>
+        <div class="kpi-sub">COGS ÷ (1 − Margin)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Runtime Link</div>
+        <div class="kpi-value accent-amber">Auto Cut-m</div>
+        <div class="kpi-sub">Linear perimeter ÷ feed speed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Shop Floor Output</div>
+        <div class="kpi-value">80 mm</div>
+        <div class="kpi-sub">POS thermal printer ticket</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Client Proposal</div>
+        <div class="kpi-value accent-emerald">A4 HTML</div>
+        <div class="kpi-sub">White-label printable quote</div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Example Shop Cost &amp; Margin Breakdown (Exact Formulas)</h2>
+      <p class="sec-sub">See how KerfCraft protects workshop profitability on a 3-sheet millwork or CNC job (36m linear cut length at 1200 mm/min).</p>
+      <div class="card" style="overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Formula</th>
+              <th>Sample Inputs</th>
+              <th>Computed Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sheet Materials</td>
+              <td class="mono">Sheets Used × Cost/Sheet</td>
+              <td class="mono">3 sheets × $100</td>
+              <td class="mono">$300.00</td>
+            </tr>
+            <tr>
+              <td>Machine / Laser Runtime</td>
+              <td class="mono">(Cut mm ÷ Speed ÷ 60) × Rate</td>
+              <td class="mono">30 min × $60/hr</td>
+              <td class="mono">$30.00</td>
+            </tr>
+            <tr>
+              <td>Shop Labor &amp; Finishing</td>
+              <td class="mono">Labor Hours × Labor Rate</td>
+              <td class="mono">2.0 hrs × $50/hr</td>
+              <td class="mono">$100.00</td>
+            </tr>
+            <tr>
+              <td>Hardware &amp; Consumables</td>
+              <td class="mono">Direct Extras</td>
+              <td class="mono">Slides, glue, banding</td>
+              <td class="mono">$70.00</td>
+            </tr>
+            <tr>
+              <td>Shop Overhead (10%)</td>
+              <td class="mono">Direct Cost × Overhead%</td>
+              <td class="mono">$500 × 10%</td>
+              <td class="mono">$50.00</td>
+            </tr>
+            <tr>
+              <td><strong>Total COGS</strong></td>
+              <td class="mono">Direct + Overhead</td>
+              <td class="mono">$500 + $50</td>
+              <td class="mono accent-amber"><strong>$550.00</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Recommended Quote (45% Margin)</strong></td>
+              <td class="mono">COGS ÷ (1 − 0.45)</td>
+              <td class="mono">81.8% markup · $150/sheet net</td>
+              <td class="mono accent-emerald"><strong>$1,000.00</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>One Cut List, Two Production-Ready Shop Documents</h2>
+      <div class="seo-grid-3">
+        <div class="card seo-card">
+          <h3>Live Cut-List to Quote Sync</h3>
+          <p>Add a shelf or switch from 18mm birch to walnut ply in Tab 1 — sheet counts, linear cut meters, runtime, and your final client price recalculate instantaneously.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>80mm Thermal Shop Cut-Ticket</h3>
+          <p>Print directly to an 80mm shop receipt printer with checkboxes for every part, grain arrows, edge-banding tags, and zero sensitive pricing exposed on the saw floor.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>White-Label A4 Client Quote</h3>
+          <p>Stamp your shop name, quote number, and lead time onto a clean standalone HTML quote you can print to PDF or email straight to clients without any third-party branding.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does KerfCraft calculate true gross margin or simple markup?</h3>
+          <p>KerfCraft computes true gross margin using <code>Quote = Total COGS / (1 - Target Margin)</code> and also displays the equivalent markup percentage, net profit, and profit per sheet so shops never accidentally lose 10–15% by confusing markup with margin.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is CNC or laser machine runtime estimated automatically?</h3>
+          <p>KerfCraft measures the exact linear cut perimeter of every nested part across all sheets and divides by your feed speed (mm/min) to calculate machine minutes and multiply by your hourly machine rate.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is an 80mm thermal cut-ticket and why do workshops use it?</h3>
+          <p>An 80mm thermal cut-ticket formats your job number, stock specs, kerf setting, edge-banding totals, and part checklist for standard 80mm POS receipt printers (Epson TM-T88, Star TSP143) so saw and CNC operators can tape a crisp job slip straight onto the stack of plywood.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are my shop rates, material costs, and client quotes uploaded to any server?</h3>
+          <p>Never. KerfCraft Studio runs 100% locally in your browser with zero external requests or cloud storage, keeping your wholesale plywood costs and shop margins completely private.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-banner">
+      <div>
+        <h2>Simulate your next millwork or laser quote in under 60 seconds</h2>
+        <p>Jump straight into the live Pricing &amp; 80mm Thermal Ticket workspace — free and 100% offline.</p>
+      </div>
+      <div class="btn-row">
+        <a href="./index.html?preset=baltic-birch-bookshelf&amp;tab=pricing" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+        <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Get KerfCraft Pro ($19)</a>
+      </div>
+    </section>
+
+    <footer class="seo-footer">
+      <div>
+        <strong style="color:var(--text-primary);">KerfCraft Studio</strong> — Local-first 2D sheet-goods nesting, kerf-aware Laser/CNC SVG &amp; DXF R12 export, and workshop margin quoting.
+        <div>
+          <a href="https://taytruongcnx.github.io/specforge-studio/" target="_blank" rel="noopener noreferrer" class="sister-pill">⚡ Sister Tool: SpecForge Studio (Offline Engineering Specs) →</a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="KerfCraft Studio Pages">
+        <a href="./index.html">KerfCraft Studio App (Interactive)</a>
+        <a href="./plywood-cut-list-optimizer.html">2D Plywood Cut-List Optimizer</a>
+        <a href="./laser-cutter-svg-nesting.html">Laser Cutter SVG Nesting (LightBurn)</a>
+        <a href="./cnc-sheet-nesting-dxf-export.html">CNC Sheet Nesting &amp; DXF R12 Export</a>
+        <a href="./woodworking-job-quote-calculator.html">Woodworking Job Quote &amp; 80mm Ticket</a>
+        <a href="./cabinet-drawer-box-cut-list.html">Imperial Kitchen Drawer Box Cut-List</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

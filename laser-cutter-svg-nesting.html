@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerf-Aware Laser Cutter SVG Nesting Tool for LightBurn &amp; Glowforge — KerfCraft Studio</title>
+  <meta name="description" content="Nest cast acrylic, birch ply, and Delrin sheets for CO2 and diode lasers with 0.2mm beam kerf. Export true physical-scale LightBurn &amp; Glowforge SVGs with red CUT_LINES, blue ENGRAVE_LABELS, and gray STOCK_BOUNDARY layers." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="canonical" href="https://taytruongcnx.github.io/kerfcraft-studio/laser-cutter-svg-nesting.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KerfCraft Studio" />
+  <meta property="og:url" content="https://taytruongcnx.github.io/kerfcraft-studio/laser-cutter-svg-nesting.html" />
+  <meta property="og:title" content="Kerf-Aware Laser Cutter SVG Nesting Tool for LightBurn &amp; Glowforge — KerfCraft Studio" />
+  <meta property="og:description" content="Offline 2D laser sheet nesting with 0.2mm kerf compensation and color-coded LightBurn/Glowforge SVG layer export at true mm or inch scale." />
+  <meta property="og:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kerf-Aware Laser Cutter SVG Nesting Tool for LightBurn &amp; Glowforge — KerfCraft Studio" />
+  <meta name="twitter:description" content="Pack 600×400mm acrylic &amp; laser ply beds with 0.2mm beam kerf and export color-layered LightBurn SVGs offline." />
+  <meta name="twitter:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <style>
+    .seo-wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 56px; }
+    .seo-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+    .seo-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-emerald); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 99px; margin-bottom: 14px; }
+    .seo-h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.025em; }
+    .seo-lead { margin: 0 0 20px; font-size: 15.5px; color: var(--text-secondary); line-height: 1.6; }
+    .seo-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn-lg { padding: 11px 18px; font-size: 14px; }
+    .seo-trust { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .seo-diagram-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-card); }
+    .seo-diagram-cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .seo-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .seo-section { margin-bottom: 30px; }
+    .seo-section h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -0.015em; }
+    .seo-section p.sec-sub { margin: 0 0 16px; color: var(--text-secondary); font-size: 14.5px; }
+    .seo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .seo-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-primary); }
+    .seo-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .spec-table th, .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    .spec-table th { color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elevated); }
+    .spec-table td.mono { font-family: var(--font-mono); }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent-amber); }
+    .faq-item p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .seo-banner { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(16,185,129,0.10)); border: 1px solid rgba(245,158,11,0.35); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .seo-banner h2 { margin: 0 0 4px; font-size: 20px; }
+    .seo-banner p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    .seo-footer { border-top: 1px solid var(--border-subtle); padding-top: 22px; display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 20px; font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent-amber); text-decoration: underline; }
+    .sister-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-sky); text-decoration: none; }
+    .sister-pill:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .seo-hero, .seo-grid-3, .seo-footer { grid-template-columns: 1fr; }
+      .seo-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KerfCraft Studio — Laser Cutter SVG Nesting Tool",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://taytruongcnx.github.io/kerfcraft-studio/laser-cutter-svg-nesting.html",
+    "image": "https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png",
+    "description": "Offline kerf-aware laser cutter SVG nesting tool built for LightBurn, Glowforge, xTool, and Epilog workflows. Exports true physical-scale mm/in SVGs with dedicated red cut, blue engrave, and gray stock layers.",
+    "featureList": [
+      "0.2mm CO2 / diode laser kerf quick preset",
+      "True physical-scale SVG width/height units (mm and in)",
+      "Color-coded CUT_LINES (#ff0000), ENGRAVE_LABELS (#0000ff), and STOCK_BOUNDARY (#888888)",
+      "90-degree free rotation for non-grain cast acrylic and Delrin",
+      "Multi-sheet batch SVG & Complete Job Pack ZIP export"
+    ],
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Single-Sheet SVG" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Solo Shop Pro (One-Time)" },
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "Team Shop (One-Time)" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will exported SVGs import at exact 1:1 scale into LightBurn and Glowforge?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KerfCraft writes explicit physical units (width='600mm' height='400mm' or inches) alongside matching viewBox coordinates so LightBurn, Glowforge, and Illustrator load every part at exact 1:1 dimensions without 72/96 DPI scaling errors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How are cut lines and part labels separated for laser operations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every exported SVG organizes geometry into three clean SVG layer groups: CUT_LINES in #ff0000 (0.1mm hairline stroke for through-cutting), ENGRAVE_LABELS in #0000ff (for light scoring/marking part names), and STOCK_BOUNDARY in #888888 (set to frame/tool layer)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What kerf value should I use for 5mm cast acrylic on a CO2 laser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most 40W–100W CO2 lasers cut 3mm–6mm cast acrylic with a 0.15mm to 0.25mm kerf. KerfCraft includes a one-click 0.2mm Laser quick chip and lets you dial in exact measured kerf down to hundredths of a millimeter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does KerfCraft estimate laser cutting time for quoting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "KerfCraft sums the exact linear cut perimeter across all nested parts and divides by your configured laser feed speed (e.g., 600 mm/min for 5mm acrylic) to compute machine minutes and laser billing automatically."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <a href="./index.html" class="header-brand" style="text-decoration:none;color:inherit;">
+      <img src="./favicon.svg" alt="KerfCraft Studio" class="brand-logo" width="30" height="30" />
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <span class="brand-name">KerfCraft Studio</span>
+          <span class="version-pill">v1.0</span>
+        </div>
+        <span class="brand-sub">LightBurn &amp; Glowforge Kerf-Aware Laser SVG Nesting</span>
+      </div>
+    </a>
+    <div class="header-controls">
+      <a href="./index.html?preset=laser-acrylic-stand&amp;unit=mm&amp;tab=export" class="btn btn-primary btn-sm">Open Laser Export →</a>
+      <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Pro · $19</a>
+    </div>
+  </header>
+
+  <main class="seo-wrap">
+    <section class="seo-hero">
+      <div>
+        <div class="seo-eyebrow">● TRUE 1:1 MM/IN SVG · LIGHTBURN &amp; GLOWFORGE READY</div>
+        <h1 class="seo-h1">Kerf-Aware Laser Cutter SVG Nesting Tool for LightBurn &amp; Glowforge</h1>
+        <p class="seo-lead">
+          Maximize every expensive sheet of 5mm cast acrylic, Baltic birch laser ply, or Delrin. KerfCraft nests parts tightly with 0.2mm CO2 beam spacing and exports clean, 1:1 physical-scale SVGs pre-sorted into red <code>CUT_LINES</code>, blue <code>ENGRAVE_LABELS</code>, and gray <code>STOCK_BOUNDARY</code> groups.
+        </p>
+        <div class="seo-cta-row">
+          <a href="./index.html?preset=laser-acrylic-stand&amp;unit=mm&amp;tab=export" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+          <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Unlock KerfCraft Pro ($19 One-Time)</a>
+        </div>
+        <div class="seo-trust">Pre-loaded with 600×400mm Cast Acrylic Retail Stand preset · Inspect live SVG code before downloading</div>
+      </div>
+
+      <div class="seo-diagram-card">
+        <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="LightBurn laser cutter SVG layer map showing red cut lines and blue engrave labels on 600x400mm acrylic">
+          <rect x="10" y="10" width="400" height="230" rx="4" fill="#0f141c" stroke="#888888" stroke-width="1.5" />
+          <text x="20" y="26" fill="#888888" font-size="9" font-family="monospace">STOCK_BOUNDARY (#888888) · 600×400mm</text>
+          <!-- Laser nested red cut rects + blue labels -->
+          <rect x="20" y="36" width="150" height="92" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="95" y="80" text-anchor="middle" fill="#60a5fa" font-size="10.5" font-family="monospace" font-weight="700">Base Plate (280×180)</text>
+          <text x="95" y="95" text-anchor="middle" fill="#ff6b6b" font-size="8.5" font-family="monospace">CUT_LINES · 0.2mm kerf</text>
+
+          <rect x="174" y="36" width="150" height="92" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="249" y="80" text-anchor="middle" fill="#60a5fa" font-size="10.5" font-family="monospace" font-weight="700">Back Header Sign</text>
+          <text x="249" y="95" text-anchor="middle" fill="#ff6b6b" font-size="8.5" font-family="monospace">280×160mm · ↻ Free</text>
+
+          <rect x="328" y="36" width="72" height="194" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="364" y="132" text-anchor="middle" fill="#60a5fa" font-size="9.5" font-family="monospace" font-weight="700">Side Cheek</text>
+          <text x="364" y="147" text-anchor="middle" fill="#ff6b6b" font-size="8.5" font-family="monospace">170×220</text>
+
+          <rect x="20" y="132" width="148" height="46" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="94" y="159" text-anchor="middle" fill="#60a5fa" font-size="9.5" font-family="monospace">Display Tier 265×75</text>
+
+          <rect x="172" y="132" width="152" height="46" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="248" y="159" text-anchor="middle" fill="#60a5fa" font-size="9.5" font-family="monospace">Display Tier 265×75</text>
+
+          <rect x="20" y="182" width="148" height="48" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="94" y="210" text-anchor="middle" fill="#60a5fa" font-size="9.5" font-family="monospace">Front Lip Rail ×6</text>
+
+          <rect x="172" y="182" width="152" height="48" fill="rgba(255,0,0,0.06)" stroke="#ff3b3b" stroke-width="1.4" />
+          <text x="248" y="210" text-anchor="middle" fill="#60a5fa" font-size="9.5" font-family="monospace">Card Pocket 95×60</text>
+        </svg>
+        <div class="seo-diagram-cap">
+          <span>Red #ff0000: Cut · Blue #0000ff: Score</span>
+          <span style="color:var(--accent-emerald);">Zero 72/96 DPI Scale Drift</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Laser Beam Kerf</div>
+        <div class="kpi-value accent-amber">0.20 mm</div>
+        <div class="kpi-sub">CO2 / diode 1-click preset</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Acrylic Bed Preset</div>
+        <div class="kpi-value">600×400</div>
+        <div class="kpi-sub">24 parts · 5mm Cast Acrylic</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">SVG Layer Mapping</div>
+        <div class="kpi-value accent-emerald">3 Layers</div>
+        <div class="kpi-sub">Red Cut / Blue Label / Gray Bed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Feed Speed Est.</div>
+        <div class="kpi-value accent-emerald">600 mm/m</div>
+        <div class="kpi-sub">Auto laser runtime &amp; billing</div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>LightBurn, Glowforge &amp; xTool SVG Layer Specification</h2>
+      <p class="sec-sub">No manual re-coloring in Inkscape or Illustrator. Every SVG opens ready to assign speeds and powers.</p>
+      <div class="card" style="overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>SVG Layer Group</th>
+              <th>Hex Color &amp; Stroke</th>
+              <th>Recommended Laser Operation</th>
+              <th>Geometry Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">CUT_LINES</td>
+              <td class="mono" style="color:#f87171;">#ff0000 · 0.1mm hairline</td>
+              <td>Line / Through-Cut (100% power)</td>
+              <td>All nested part perimeters spaced ≥ kerf</td>
+            </tr>
+            <tr>
+              <td class="mono">ENGRAVE_LABELS</td>
+              <td class="mono" style="color:#60a5fa;">#0000ff · Fill text</td>
+              <td>Light Score / Fill (part IDs)</td>
+              <td>Centered part labels &amp; dimensions for fast assembly sorting</td>
+            </tr>
+            <tr>
+              <td class="mono">STOCK_BOUNDARY</td>
+              <td class="mono" style="color:#94a3b8;">#888888 · Outer rect</td>
+              <td>Tool Layer / Frame Only (No Output)</td>
+              <td>Exact stock sheet outline + perimeter trim boundary</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Why Laser Shops Switch from Manual Arranging to KerfCraft</h2>
+      <div class="seo-grid-3">
+        <div class="card seo-card">
+          <h3>Zero DPI Scaling Headaches</h3>
+          <p>Inkscape (96 DPI) vs. Illustrator (72 DPI) breaks laser slot tolerances. KerfCraft writes explicit physical <code>mm</code> and <code>in</code> units directly onto the root <code>&lt;svg&gt;</code> element.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>Tight Acrylic Batch Packing</h3>
+          <p>Cast acrylic has no grain direction. Free 90° rotation packs retail displays, enclosures, and signage fixtures tightly onto 600×400mm or 12×20&quot; Glowforge beds with minimal scrap.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>Live SVG Inspector &amp; Multi-Sheet Pack</h3>
+          <p>Preview the raw XML right in the Export tab, download your current sheet SVG free, or unlock Pro ($19 one-time) to batch-export all sheets + DXF R12 + 80mm shop tickets in one ZIP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Will exported SVGs import at exact 1:1 scale into LightBurn and Glowforge?</h3>
+          <p>Yes. KerfCraft writes explicit physical units (<code>width="600mm" height="400mm"</code> or inches) alongside matching <code>viewBox</code> coordinates so LightBurn, Glowforge, and Illustrator load every part at exact 1:1 dimensions without 72/96 DPI scaling errors.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How are cut lines and part labels separated for laser operations?</h3>
+          <p>Every exported SVG organizes geometry into three clean SVG layer groups: <code>CUT_LINES</code> in <code>#ff0000</code> (0.1mm hairline stroke for through-cutting), <code>ENGRAVE_LABELS</code> in <code>#0000ff</code> (for light scoring/marking part names), and <code>STOCK_BOUNDARY</code> in <code>#888888</code> (set to frame/tool layer).</p>
+        </div>
+        <div class="faq-item">
+          <h3>What kerf value should I use for 5mm cast acrylic on a CO2 laser?</h3>
+          <p>Most 40W–100W CO2 lasers cut 3mm–6mm cast acrylic with a 0.15mm to 0.25mm kerf. KerfCraft includes a one-click 0.2mm Laser quick chip and lets you dial in exact measured kerf down to hundredths of a millimeter.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does KerfCraft estimate laser cutting time for quoting?</h3>
+          <p>KerfCraft sums the exact linear cut perimeter across all nested parts and divides by your configured laser feed speed (e.g., 600 mm/min for 5mm acrylic) to compute machine minutes and laser billing automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-banner">
+      <div>
+        <h2>Export your first LightBurn-ready nested SVG right now</h2>
+        <p>Inspect the pre-nested 5mm Cast Acrylic Retail Stand layout and download true-scale SVG free.</p>
+      </div>
+      <div class="btn-row">
+        <a href="./index.html?preset=laser-acrylic-stand&amp;unit=mm&amp;tab=export" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+        <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Get KerfCraft Pro ($19)</a>
+      </div>
+    </section>
+
+    <footer class="seo-footer">
+      <div>
+        <strong style="color:var(--text-primary);">KerfCraft Studio</strong> — Local-first 2D sheet-goods nesting, kerf-aware Laser/CNC SVG &amp; DXF R12 export, and workshop margin quoting.
+        <div>
+          <a href="https://taytruongcnx.github.io/specforge-studio/" target="_blank" rel="noopener noreferrer" class="sister-pill">⚡ Sister Tool: SpecForge Studio (Offline Engineering Specs) →</a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="KerfCraft Studio Pages">
+        <a href="./index.html">KerfCraft Studio App (Interactive)</a>
+        <a href="./plywood-cut-list-optimizer.html">2D Plywood Cut-List Optimizer</a>
+        <a href="./laser-cutter-svg-nesting.html">Laser Cutter SVG Nesting (LightBurn)</a>
+        <a href="./cnc-sheet-nesting-dxf-export.html">CNC Sheet Nesting &amp; DXF R12 Export</a>
+        <a href="./woodworking-job-quote-calculator.html">Woodworking Job Quote &amp; 80mm Ticket</a>
+        <a href="./cabinet-drawer-box-cut-list.html">Imperial Kitchen Drawer Box Cut-List</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

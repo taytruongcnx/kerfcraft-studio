@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Kitchen Drawer Box &amp; Edge-Banding Cut-List Calculator — KerfCraft Studio</title>
+  <meta name="description" content="Optimize 48×96 inch (4×8 ft) 5/8 inch maple plywood kitchen drawer box cut lists with 0.125 inch (1/8&quot;) table-saw kerf, grain-locked drawer sides, captured bottoms, and automatic linear feet edge-banding totals." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="canonical" href="https://taytruongcnx.github.io/kerfcraft-studio/cabinet-drawer-box-cut-list.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KerfCraft Studio" />
+  <meta property="og:url" content="https://taytruongcnx.github.io/kerfcraft-studio/cabinet-drawer-box-cut-list.html" />
+  <meta property="og:title" content="Imperial Kitchen Drawer Box &amp; Edge-Banding Cut-List Calculator — KerfCraft Studio" />
+  <meta property="og:description" content="Offline 48×96 inch imperial drawer box cut-list optimizer with 1/8&quot; saw kerf, grain lock, and automatic top-edge maple banding totals." />
+  <meta property="og:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Imperial Kitchen Drawer Box &amp; Edge-Banding Cut-List Calculator — KerfCraft Studio" />
+  <meta name="twitter:description" content="Lay out 6+ kitchen drawer boxes on 48×96&quot; maple plywood with 0.125&quot; kerf and linear edge-banding totals — free and offline." />
+  <meta name="twitter:image" content="https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <style>
+    .seo-wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 56px; }
+    .seo-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+    .seo-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-emerald); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 99px; margin-bottom: 14px; }
+    .seo-h1 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.025em; }
+    .seo-lead { margin: 0 0 20px; font-size: 15.5px; color: var(--text-secondary); line-height: 1.6; }
+    .seo-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn-lg { padding: 11px 18px; font-size: 14px; }
+    .seo-trust { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .seo-diagram-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-card); }
+    .seo-diagram-cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+    .seo-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .seo-section { margin-bottom: 30px; }
+    .seo-section h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -0.015em; }
+    .seo-section p.sec-sub { margin: 0 0 16px; color: var(--text-secondary); font-size: 14.5px; }
+    .seo-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .seo-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-primary); }
+    .seo-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .spec-table th, .spec-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    .spec-table th { color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-elevated); }
+    .spec-table td.mono { font-family: var(--font-mono); }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; }
+    .faq-item h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent-amber); }
+    .faq-item p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .seo-banner { background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(16,185,129,0.10)); border: 1px solid rgba(245,158,11,0.35); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .seo-banner h2 { margin: 0 0 4px; font-size: 20px; }
+    .seo-banner p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    .seo-footer { border-top: 1px solid var(--border-subtle); padding-top: 22px; display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 20px; font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent-amber); text-decoration: underline; }
+    .sister-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-sky); text-decoration: none; }
+    .sister-pill:hover { text-decoration: underline; }
+    @media (max-width: 900px) {
+      .seo-hero, .seo-grid-3, .seo-footer { grid-template-columns: 1fr; }
+      .seo-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KerfCraft Studio — Imperial Kitchen Drawer Box Cut-List Calculator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://taytruongcnx.github.io/kerfcraft-studio/cabinet-drawer-box-cut-list.html",
+    "image": "https://taytruongcnx.github.io/kerfcraft-studio/og-cover.png",
+    "description": "Offline imperial (inches) kitchen cabinet drawer box cut-list optimizer and edge-banding calculator for 48x96 inch pre-finished maple plywood sheets with 0.125 inch (1/8\") saw kerf and grain-locked drawer sides.",
+    "featureList": [
+      "Native Imperial (inches) 48×96\" stock sheet workspace",
+      "0.125\" (1/8 inch) saw blade kerf & 0.5\" edge trim",
+      "Pre-loaded 6-drawer kitchen box preset (21\" deep, 24\" & 18\" wide)",
+      "Automatic Top-edge (T) maple edge-banding linear footage calculator",
+      "1-click mm ↔ in conversion for European hardware & undermount slides"
+    ],
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Imperial Cut-List Optimizer" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Solo Shop Pro (One-Time)" },
+      { "@type": "Offer", "price": "49", "priceCurrency": "USD", "name": "Team Shop (One-Time)" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does KerfCraft calculate drawer box edge-banding footage?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tag each drawer side, front, back, and utensil divider with T (top edge) — or any combination of T/B/L/R. KerfCraft sums every banded edge across all quantities and displays the total linear footage so you buy the exact roll length of pre-glued or PVC maple banding."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I mix imperial 48×96 inch sheets with metric Blum undermount slide specs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. KerfCraft lets you toggle between inches (in) and millimeters (mm) at any time with exact 25.4mm/in conversion across your stock sheet, kerf width, and every part dimension."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are drawer sides grain-locked while captured bottoms allow rotation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Locking drawer sides, fronts, and backs ensures continuous horizontal maple grain along the drawer perimeter and consistent bending stiffness, while allowing captured bottoms to rotate 90 degrees maximizes sheet yield on a 48×96 inch panel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many 21-inch deep kitchen drawer boxes fit on 48×96 inch plywood?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using the built-in 6-drawer preset (12 sides at 21×6\", 8 wide fronts/backs at 22.75×6\", 4 narrow fronts/backs at 16.75×6\", 6 captured bottoms, and 6 utensil dividers with 0.125\" kerf and 0.5\" trim), KerfCraft computes the exact sheet count and rip/crosscut plan instantly."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <a href="./index.html" class="header-brand" style="text-decoration:none;color:inherit;">
+      <img src="./favicon.svg" alt="KerfCraft Studio" class="brand-logo" width="30" height="30" />
+      <div class="brand-copy">
+        <div class="brand-title-row">
+          <span class="brand-name">KerfCraft Studio</span>
+          <span class="version-pill">v1.0</span>
+        </div>
+        <span class="brand-sub">Imperial 48×96&quot; Drawer Box &amp; Edge-Banding Cut-List</span>
+      </div>
+    </a>
+    <div class="header-controls">
+      <a href="./index.html?preset=kitchen-drawer-boxes&amp;unit=in&amp;tab=optimizer" class="btn btn-primary btn-sm">Open Drawer Preset (in) →</a>
+      <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Pro · $19</a>
+    </div>
+  </header>
+
+  <main class="seo-wrap">
+    <section class="seo-hero">
+      <div>
+        <div class="seo-eyebrow">● IMPERIAL INCHES (48×96&quot;) · 1/8&quot; KERF · EDGE-BANDING TOTALS</div>
+        <h1 class="seo-h1">Imperial Kitchen Drawer Box &amp; Edge-Banding Cut-List Calculator</h1>
+        <p class="seo-lead">
+          Batch out full-extension kitchen drawer boxes from 48×96&quot; pre-finished 5/8&quot; maple plywood with zero tape-measure math errors. KerfCraft locks horizontal grain on drawer sides and fronts, accounts for 0.125&quot; (1/8&quot;) table-saw kerf, rotates captured bottoms for yield, and totals every foot of top-edge maple banding automatically.
+        </p>
+        <div class="seo-cta-row">
+          <a href="./index.html?preset=kitchen-drawer-boxes&amp;unit=in&amp;tab=optimizer" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+          <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Unlock KerfCraft Pro ($19 One-Time)</a>
+        </div>
+        <div class="seo-trust">Pre-loaded with 6-Drawer Kitchen Set (36 pcs · 48×96&quot; Maple Ply · 0.125&quot; kerf) · 1-click in ↔ mm toggle</div>
+      </div>
+
+      <div class="seo-diagram-card">
+        <svg viewBox="0 0 420 250" width="100%" role="img" aria-label="Imperial 48x96 inch maple plywood drawer box strip cut layout with top edge banding highlighted">
+          <rect x="10" y="10" width="400" height="230" rx="6" fill="#11161f" stroke="#64748b" stroke-width="1.5" />
+          <rect x="18" y="18" width="384" height="214" fill="none" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1" opacity="0.65" />
+          <!-- Rip strips for 6" drawer sides with emerald top-edge banding line -->
+          <rect x="24" y="24" width="114" height="44" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.1" />
+          <line x1="24" y1="24" x2="138" y2="24" stroke="#10b981" stroke-width="3.2" />
+          <text x="81" y="45" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace" font-weight="700">Side 21×6&quot;</text>
+          <text x="81" y="59" text-anchor="middle" fill="#10b981" font-size="8.5" font-family="monospace">Edge: T · →</text>
+
+          <rect x="142" y="24" width="124" height="44" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.1" />
+          <line x1="142" y1="24" x2="266" y2="24" stroke="#10b981" stroke-width="3.2" />
+          <text x="204" y="45" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace" font-weight="700">Front 22.75×6&quot;</text>
+          <text x="204" y="59" text-anchor="middle" fill="#10b981" font-size="8.5" font-family="monospace">Edge: T · →</text>
+
+          <rect x="270" y="24" width="124" height="44" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.1" />
+          <line x1="270" y1="24" x2="394" y2="24" stroke="#10b981" stroke-width="3.2" />
+          <text x="332" y="45" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace" font-weight="700">Back 22.75×6&quot;</text>
+          <text x="332" y="59" text-anchor="middle" fill="#10b981" font-size="8.5" font-family="monospace">Edge: T · →</text>
+
+          <rect x="24" y="74" width="114" height="44" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.1" />
+          <line x1="24" y1="74" x2="138" y2="74" stroke="#10b981" stroke-width="3.2" />
+          <text x="81" y="99" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace">Side 21×6&quot; ×12</text>
+
+          <rect x="142" y="74" width="110" height="44" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="1.1" />
+          <line x1="142" y1="74" x2="252" y2="74" stroke="#10b981" stroke-width="3.2" />
+          <text x="197" y="99" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace">Narrow 16.75×6&quot;</text>
+
+          <rect x="256" y="74" width="138" height="44" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.1" />
+          <line x1="256" y1="74" x2="394" y2="74" stroke="#10b981" stroke-width="3.2" />
+          <text x="325" y="99" text-anchor="middle" fill="#f0f6fc" font-size="9.5" font-family="monospace">Divider 20.125×3.5&quot;</text>
+
+          <!-- Captured bottoms -->
+          <rect x="24" y="126" width="180" height="100" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2" />
+          <text x="114" y="172" text-anchor="middle" fill="#f0f6fc" font-size="10.5" font-family="monospace" font-weight="700">Bottom Wide (×4)</text>
+          <text x="114" y="188" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="monospace">23.25×20.25&quot; · ↻ Free</text>
+
+          <rect x="210" y="126" width="184" height="100" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2" />
+          <text x="302" y="172" text-anchor="middle" fill="#f0f6fc" font-size="10.5" font-family="monospace" font-weight="700">Bottom Narrow (×2)</text>
+          <text x="302" y="188" text-anchor="middle" fill="#38bdf8" font-size="9" font-family="monospace">17.25×20.25&quot; · ↻ Free</text>
+        </svg>
+        <div class="seo-diagram-cap">
+          <span>Stock: 48×96&quot; · Kerf: 0.125&quot; (1/8&quot;)</span>
+          <span style="color:var(--accent-emerald);">Green Edge = Top Maple Banding</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">Preset Batch</div>
+        <div class="kpi-value">6 Boxes</div>
+        <div class="kpi-sub">36 total parts (4 wide, 2 narrow)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Imperial Kerf</div>
+        <div class="kpi-value accent-amber">0.125&quot;</div>
+        <div class="kpi-sub">Standard 1/8&quot; cabinet saw</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Maple Banding</div>
+        <div class="kpi-value accent-emerald">51.8 ft</div>
+        <div class="kpi-sub">621.75&quot; auto T-edge total</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Stock Sheet</div>
+        <div class="kpi-value">48×96&quot;</div>
+        <div class="kpi-sub">5/8&quot; Pre-Finished Maple Ply</div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Pre-Loaded 6-Drawer Kitchen Box Cut Schedule (Inches)</h2>
+      <p class="sec-sub">Exact imperial parts included in the <strong>Custom Kitchen Drawer Boxes (Set of 6)</strong> preset — ready to customize for your cabinet openings.</p>
+      <div class="card" style="overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Drawer Component</th>
+              <th>Dimensions (W × H)</th>
+              <th>Qty</th>
+              <th>Grain / Rotation</th>
+              <th>Edge Banding</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Drawer Side 21&quot; (1/4&quot; dado)</td>
+              <td class="mono">21.00&quot; × 6.00&quot;</td>
+              <td class="mono">12</td>
+              <td class="mono accent-amber">→ Grain-Locked</td>
+              <td class="mono accent-emerald">T (252.00&quot;)</td>
+            </tr>
+            <tr>
+              <td>Drawer Front/Back 24&quot; (Wide ×4)</td>
+              <td class="mono">22.75&quot; × 6.00&quot;</td>
+              <td class="mono">8</td>
+              <td class="mono accent-amber">→ Grain-Locked</td>
+              <td class="mono accent-emerald">T (182.00&quot;)</td>
+            </tr>
+            <tr>
+              <td>Drawer Front/Back 18&quot; (Narrow ×2)</td>
+              <td class="mono">16.75&quot; × 6.00&quot;</td>
+              <td class="mono">4</td>
+              <td class="mono accent-amber">→ Grain-Locked</td>
+              <td class="mono accent-emerald">T (67.00&quot;)</td>
+            </tr>
+            <tr>
+              <td>Utensil Divider Insert</td>
+              <td class="mono">20.125&quot; × 3.50&quot;</td>
+              <td class="mono">6</td>
+              <td class="mono accent-amber">→ Grain-Locked</td>
+              <td class="mono accent-emerald">T (120.75&quot;)</td>
+            </tr>
+            <tr>
+              <td>Captured Bottom Wide (×4)</td>
+              <td class="mono">23.25&quot; × 20.25&quot;</td>
+              <td class="mono">4</td>
+              <td class="mono accent-emerald">↻ Free 90°</td>
+              <td class="mono">None</td>
+            </tr>
+            <tr>
+              <td>Captured Bottom Narrow (×2)</td>
+              <td class="mono">17.25&quot; × 20.25&quot;</td>
+              <td class="mono">2</td>
+              <td class="mono accent-emerald">↻ Free 90°</td>
+              <td class="mono">None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Faster Batch Ripping for Cabinetmakers</h2>
+      <div class="seo-grid-3">
+        <div class="card seo-card">
+          <h3>Fractional Decimal Precision</h3>
+          <p>Enter exact 1/8&quot; (<code>0.125</code>), 1/4&quot; (<code>0.25</code>), and 3/4&quot; (<code>0.75</code>) dimensions for Blum Tandem or Salice undermount slide clearances without rounding surprises.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>Instant Edge-Banding Takeoff</h3>
+          <p>Every part marked <code>T</code> highlights its top edge in bright emerald on the cut diagram and rolls into the live Edge Banding KPI so you never run short mid-batch.</p>
+        </div>
+        <div class="card seo-card">
+          <h3>Hardware &amp; Slide Quote Bundling</h3>
+          <p>Switch to Tab 2 (Pricing) to add undermount drawer slides ($145 hardware extras), labor hours, and 38% shop margin — then print an 80mm shop cut-ticket for the saw station.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>How does KerfCraft calculate drawer box edge-banding footage?</h3>
+          <p>Tag each drawer side, front, back, and utensil divider with <code>T</code> (top edge) — or any combination of <code>T/B/L/R</code>. KerfCraft sums every banded edge across all quantities and displays the total linear footage so you buy the exact roll length of pre-glued or PVC maple banding.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I mix imperial 48×96 inch sheets with metric Blum undermount slide specs?</h3>
+          <p>Yes. KerfCraft lets you toggle between inches (<code>in</code>) and millimeters (<code>mm</code>) at any time with exact 25.4mm/in conversion across your stock sheet, kerf width, and every part dimension.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why are drawer sides grain-locked while captured bottoms allow rotation?</h3>
+          <p>Locking drawer sides, fronts, and backs ensures continuous horizontal maple grain along the drawer perimeter and consistent bending stiffness, while allowing captured bottoms to rotate 90 degrees maximizes sheet yield on a 48×96 inch panel.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How many 21-inch deep kitchen drawer boxes fit on 48×96 inch plywood?</h3>
+          <p>Using the built-in 6-drawer preset (12 sides at 21×6&quot;, 8 wide fronts/backs at 22.75×6&quot;, 4 narrow fronts/backs at 16.75×6&quot;, 6 captured bottoms, and 6 utensil dividers with 0.125&quot; kerf and 0.5&quot; trim), KerfCraft computes the exact sheet count and rip/crosscut plan instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-banner">
+      <div>
+        <h2>Open the 6-Drawer Imperial Cut List and customize your sizes</h2>
+        <p>Loads directly in inches (48×96&quot; Maple Ply · 0.125&quot; kerf) — free, offline, and no signup.</p>
+      </div>
+      <div class="btn-row">
+        <a href="./index.html?preset=kitchen-drawer-boxes&amp;unit=in&amp;tab=optimizer" class="btn btn-primary btn-lg">Launch Interactive Optimizer (Free, No Signup) →</a>
+        <a href="https://taytruong.gumroad.com/l/kerfcraft-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Get KerfCraft Pro ($19)</a>
+      </div>
+    </section>
+
+    <footer class="seo-footer">
+      <div>
+        <strong style="color:var(--text-primary);">KerfCraft Studio</strong> — Local-first 2D sheet-goods nesting, kerf-aware Laser/CNC SVG &amp; DXF R12 export, and workshop margin quoting.
+        <div>
+          <a href="https://taytruongcnx.github.io/specforge-studio/" target="_blank" rel="noopener noreferrer" class="sister-pill">⚡ Sister Tool: SpecForge Studio (Offline Engineering Specs) →</a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="KerfCraft Studio Pages">
+        <a href="./index.html">KerfCraft Studio App (Interactive)</a>
+        <a href="./plywood-cut-list-optimizer.html">2D Plywood Cut-List Optimizer</a>
+        <a href="./laser-cutter-svg-nesting.html">Laser Cutter SVG Nesting (LightBurn)</a>
+        <a href="./cnc-sheet-nesting-dxf-export.html">CNC Sheet Nesting &amp; DXF R12 Export</a>
+        <a href="./woodworking-job-quote-calculator.html">Woodworking Job Quote &amp; 80mm Ticket</a>
+        <a href="./cabinet-drawer-box-cut-list.html">Imperial Kitchen Drawer Box Cut-List</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
