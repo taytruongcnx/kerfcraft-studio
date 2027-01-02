@@ -16,8 +16,8 @@ export const CONFIG = Object.freeze({
     // Live Gumroad Product ID for KerfCraft Studio Pro
     productId: 'qJ5xGKk7sAXvpeaOMhsMbw==',
     productPermalink: 'kerfcraft-studio-pro',
-    checkoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro',
-    teamCheckoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro',
+    checkoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro/LAUNCH40',
+    teamCheckoutUrl: 'https://taytruong.gumroad.com/l/kerfcraft-studio-pro/LAUNCH40',
     verifyEndpoint: 'https://api.gumroad.com/v2/licenses/verify',
   },
   // Production web build enforces real Gumroad license verification
